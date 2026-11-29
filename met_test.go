@@ -7,19 +7,19 @@ import (
 func ExampleCounter() {
 	// Initialize ALL needed counters.
 	var (
-		totalPDUs      = new(Counter)
-		requestPDUs    = new(Counter)
-		responsePDUs   = new(Counter)
-		addRequest     = new(Counter)
-		addResponse    = new(Counter)
-		modifyRequest  = new(Counter)
-		modifyResponse = new(Counter)
-		bindRequest    = new(Counter)
-		unbindRequest  = new(Counter)
-		bindResponse   = new(Counter)
+		totalPDUs,
+		requestPDUs,
+		responsePDUs,
+		addRequest,
+		addResponse,
+		modifyRequest,
+		modifyResponse,
+		bindRequest,
+		unbindRequest,
+		bindResponse *Counter
 	)
 
-	// Next, we setup our counter "hierarchy" like so:
+	// Setup our counter "hierarchy" like so:
 	//
 	//              TOTAL
 	//            /       \
@@ -29,23 +29,19 @@ func ExampleCounter() {
 	//
 	// We want ANY PDU -- whether a Request or Response --
 	// to ALWAYS increment the appropriate superior counter.
+	totalPDUs = new(Counter)
+	totalPDUs.SetName([]byte(`totalPDUs`))
 
-	// We'll begin with the top-level "grand total" ...
-	requestPDUs.RepeatOn(totalPDUs)
-	responsePDUs.RepeatOn(totalPDUs)
+	requestPDUs = totalPDUs.Subordinate([]byte(`requestPDUs`))
+	addRequest = requestPDUs.Subordinate([]byte(`addRequestPDUs`))
+	modifyRequest = requestPDUs.Subordinate([]byte(`modifyRequestPDUs`))
+	bindRequest = requestPDUs.Subordinate([]byte(`bindRequestPDUs`))
+	unbindRequest = requestPDUs.Subordinate([]byte(`unbindRequestPDUs`))
 
-	// Next, setup our Request type counters to increment
-	// the Request total counter.
-	bindRequest.RepeatOn(requestPDUs)
-	addRequest.RepeatOn(requestPDUs)
-	modifyRequest.RepeatOn(requestPDUs)
-	unbindRequest.RepeatOn(requestPDUs)
-
-	// Repeat for Response type counters using the Response
-	// total counter.
-	bindResponse.RepeatOn(responsePDUs)
-	addResponse.RepeatOn(responsePDUs)
-	modifyResponse.RepeatOn(responsePDUs)
+	responsePDUs = totalPDUs.Subordinate([]byte(`responsePDUs`))
+	addResponse = responsePDUs.Subordinate([]byte(`addResponsePDUs`))
+	bindResponse = responsePDUs.Subordinate([]byte(`bindResponsePDUs`))
+	modifyResponse = responsePDUs.Subordinate([]byte(`modifyResponsePDUs`))
 
 	// Setup is complete. Begin incrementing our type-specific
 	// counters. In real life, this would be driven by routine
