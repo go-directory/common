@@ -84,7 +84,7 @@ var emit func(string, ...any)
 // default emitter
 func defaultEmitter(m string, v ...any) {
 	ts := string(GenTimeNow(true))
-	eventLogger.Printf(ts+" "+m, v...)
+	eventLogger.Printf(ts+" [COMMON] "+m, v...)
 }
 
 func init() {
