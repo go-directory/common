@@ -2,6 +2,7 @@ package common
 
 import (
 	"bytes"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -12,6 +13,8 @@ type strBuilder = strings.Builder
 var (
 	sLC = strings.ToLower
 )
+
+var getEnv = os.GetEnv
 
 var (
 	bLC   = bytes.ToLower
