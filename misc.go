@@ -14,7 +14,7 @@ var (
 	sLC = strings.ToLower
 )
 
-var getEnv = os.GetEnv
+var getEnv = os.Getenv
 
 var (
 	bLC   = bytes.ToLower
