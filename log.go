@@ -67,23 +67,12 @@ If the ENV var read, when non zero, does not convert to a uint16
 cleanly, this function will panic.
 */
 func processEnvVarLogLevel() {
-        strc := func(x string) (n uint64, err error) {
-                if n, err = puint(x, 10, 64); err == nil {
-                        if n > 65535 {
-                                err = configError(x, " overflows uint16")
-                        }
-                }
-                return
-        }
-
         panicOnErr := func(err error) {
                 if err != nil {
                         panic(err.Error())
                 }
         }
 
-        var err error
-        var n uint64
         if LogLevel == 0 {
                 // if LogLevel is not set explicitly in the above var,
                 // see if there are ENV vars that may contain a loglevel.
@@ -95,11 +84,11 @@ func processEnvVarLogLevel() {
                 globalLL := getEnv("GODIR_LOGLEVEL")
                 localLL := getEnv("GODIR_COMMON_LOGLEVEL")
                 if localLL != "" {
-                        n, err = strc(localLL)
+                        n, err := puint(localLL, 10, 16)
                         panicOnErr(err)
                         LogLevel = uint16(n)
                 } else if globalLL != "" {
-                        n, err = strc(globalLL)
+                        n, err := puint(globalLL, 10, 16)
                         panicOnErr(err)
                         LogLevel = uint16(n)
                 }
